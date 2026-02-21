@@ -48,7 +48,7 @@
                                     </div>
                                     <div class="col-12 col-lg-6">
                                         <div class="configurator-option mb-2">
-                                            <h6 class="title font-weight-bold mb-2">SELECCIONE TAPICERÍA</h6>
+                                            <h6 class="title font-weight-bold mb-2">POLSTERUNG AUSWÄHLEN</h6>
                                             {% for type in upholstery_types %}
                                                 <p class="type-title">{{ type.name }}</p>
                                                 <div class="configurator-elements">
@@ -64,7 +64,7 @@
                                         </div>
 
                                         <div class="configurator-option mb-2">
-                                            <h6 class="font-weight-bold mb-3">SELECCIONE COLOR DEL RESPALDO</h6>
+                                            <h6 class="font-weight-bold mb-3">WÄHLEN SIE DIE FARBE DER RÜCKENLEHNE</h6>
                                             <div class="configurator-elements">
                                                 {% for backrest in backrests %}
                                                     <div class="configurator-element backrest {% if combination.backrest == backrest %}active{% endif %}"
@@ -77,7 +77,7 @@
                                         </div>
 
                                         <div class="configurator-option mb-2">
-                                            <h6 class="font-weight-bold mb-3">SELECCIONE COLOR DEL RAÍL</h6>
+                                            <h6 class="font-weight-bold mb-3">WÄHLEN SIE DIE FARBE DER SCHIENE</h6>
                                             <div class="configurator-elements">
                                                 {% for rail in rails %}
                                                     <div class="configurator-element rail {% if combination.rail == rail %}active{% endif %}"
@@ -94,7 +94,7 @@
                                 <div class="row">
                                     <div class="col-12 text-right">
                                         <button class="btn btn-primary btn-lg btn-submit showNext" type="button">
-                                            Continuar
+                                            Weiter
                                             <i class="fa-solid fa-angle-right ml-1"></i>
                                         </button>
                                     </div>
@@ -109,19 +109,31 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-12 col-sm-6">
-                                        <input type="text" class="form-control mb-3" name="first_name" placeholder="Nombre*" required/>
+                                        <input type="text" class="form-control mb-3" name="first_name" placeholder="Vorname*" required/>
                                     </div>
                                     <div class="col-12 col-sm-6">
-                                        <input type="text" class="form-control mb-3" name="last_name" placeholder="Apellidos"/>
+                                        <input type="text" class="form-control mb-3" name="last_name" placeholder="Nachname*" required/>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-12 col-sm-6">
+                                        <input type="text" class="form-control mb-3" name="address" placeholder="Adresse*" required>
+                                    </div>
+                                    <div class="col-12 col-sm-3">
+                                        <input type="text" class="form-control mb-3" name="postal_code" placeholder="Postleitzahl*" required>
+                                    </div>
+                                    <div class="col-12 col-sm-3 pl-sm-0">
+                                        <input type="text" class="form-control mb-3" name="location" placeholder="Ort*" required>
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-12 col-sm-6">
-                                        <input type="text" class="form-control mb-3" name="phone" placeholder="Teléfono*" required/>
+                                        <input type="text" class="form-control mb-3" name="phone" placeholder="Telefonnummer*" required/>
                                     </div>
                                     <div class="col-12 col-sm-6">
-                                        <input type="email" class="form-control mb-3" name="email" placeholder="Email" />
+                                        <input type="email" class="form-control mb-3" name="email" placeholder="E-Mail*" required/>
                                     </div>
                                 </div>
 
@@ -129,7 +141,7 @@
                                     <div class="col text-left">
                                         <label class="accept-terms">
                                             <input type="checkbox" class="konfAcceptTerms mr-1" name="accept_privacy_policy" value="1" required/>
-                                            Declaro haber leído la <a href="https://www.tke-homesolutions.es/politica-privacidad.html" target="_blank">política de privacidad</a> de {{ form.brand_name }}
+                                            Ich habe die <a href="https://www.tke-homesolutions.de/datenschutz/" target="_blank">Datenschutzerklärung</a> von TK Home Solutions zur Kenntnis genommen.
                                         </label>
                                     </div>
                                 </div>

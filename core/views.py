@@ -1,8 +1,9 @@
 from django.shortcuts import render, redirect
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.clickjacking import xframe_options_exempt
 from core.forms import LeadForm
 from core.models import Form, FormAnswered, Upholstery, Backrest, Rail, UpholsteryType, Combination
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.clickjacking import xframe_options_exempt
+
 
 @csrf_exempt
 @xframe_options_exempt
