@@ -1,0 +1,267 @@
+{% extends 'core/base.html' %}
+{% load static sekizai_tags %}
+
+{% block content %}
+    <div id="lead-form">
+
+        <div class="head">
+            <div class="container">
+                <h4 class="mb-0">{{ form.name }}</h4>
+                {% if form.subtitle %}
+                    <h5 class="mt-2 mb-0">{{ form.subtitle}}</h5>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="body">
+            <div class="container">
+
+                <div class="carousel slide" data-ride="carousel" data-interval="false">
+
+                    <form id="leadForm" method="POST">{% csrf_token %}
+                        <input type="hidden" id="ip_address" name="ip_address" value=""/>
+                        <input type="hidden" id="upholstery" name="upholstery" value="{{ combination.upholstery.id }}"/>
+                        <input type="hidden" id="backrest" name="backrest" value="{{ combination.backrest.id }}"/>
+                        <input type="hidden" id="rail" name="rail" value="{{ combination.rail.id }}"/>
+
+                        <div class="carousel-inner" role="listbox">
+
+                            <div class="step step1 {% if forloop.first %}active{% endif %}" data-step="1">
+
+                                {% if form.text1 or form.text2 %}
+                                    <div class="row mb-4">
+                                        <div class="col">
+                                            {% if form.text1 %}
+                                                <h3>{{ form.text1 }}</h3>
+                                            {% endif %}
+
+                                            {% if form.text2 %}
+                                                <p>{{ form.text2 }}</p>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+
+                                <div class="row">
+                                    <div id="wrapp-combination" class="col-12 col-lg-6">
+                                        {% include 'core/combination.html' %}
+                                    </div>
+                                    <div class="col-12 col-lg-6">
+                                        <div class="configurator-option mb-2">
+                                            <h6 class="title font-weight-bold mb-2">SELECCIONE TAPICERÍA</h6>
+                                            {% for type in upholstery_types %}
+                                                <p class="type-title">{{ type.name }}</p>
+                                                <div class="configurator-elements">
+                                                    {% for upholstery in type.upholstery_set.all %}
+                                                        <div class="configurator-element upholstery {% if combination.upholstery == upholstery %}active{% endif %}"
+                                                             data-id="{{ upholstery.id }}">
+                                                            <img src="{{ upholstery.image.url }}" alt="{{ upholstery.name }}">
+                                                            <p class="text-muted">{{ upholstery.name }}</p>
+                                                        </div>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <div class="configurator-option mb-2">
+                                            <h6 class="font-weight-bold mb-3">SELECCIONE COLOR DEL RESPALDO</h6>
+                                            <div class="configurator-elements">
+                                                {% for backrest in backrests %}
+                                                    <div class="configurator-element backrest {% if combination.backrest == backrest %}active{% endif %}"
+                                                         data-id="{{ backrest.id }}">
+                                                        <img src="{{ backrest.image.url }}" alt="{{ backrest.name }}">
+                                                        <p class="text-muted">{{ backrest.name }}</p>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+
+                                        <div class="configurator-option mb-2">
+                                            <h6 class="font-weight-bold mb-3">SELECCIONE COLOR DEL RAÍL</h6>
+                                            <div class="configurator-elements">
+                                                {% for rail in rails %}
+                                                    <div class="configurator-element rail {% if combination.rail == rail %}active{% endif %}"
+                                                         data-id="{{ rail.id }}">
+                                                        <img src="{{ rail.image.url }}" alt="{{ rail.name }}">
+                                                        <p class="text-muted">{{ rail.name }}</p>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-12 text-right">
+                                        <button class="btn btn-primary btn-lg btn-submit showNext" type="button">
+                                            Continuar
+                                            <i class="fa-solid fa-angle-right ml-1"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="contact-data" class="px-2 step step2" data-step="2" style="display: none;">
+                                <div class="row mb-4">
+                                    <div class="col">
+                                        <h3>{{ form.contact_form_title }}</h3>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 col-sm-6">
+                                        <input type="text" class="form-control mb-3" name="first_name" placeholder="Nombre*" required/>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <input type="text" class="form-control mb-3" name="last_name" placeholder="Apellidos"/>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-12 col-sm-6">
+                                        <input type="text" class="form-control mb-3" name="phone" placeholder="Teléfono*" required/>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <input type="email" class="form-control mb-3" name="email" placeholder="Email" />
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col text-left">
+                                        <label class="accept-terms">
+                                            <input type="checkbox" class="konfAcceptTerms mr-1" name="accept_privacy_policy" value="1" required/>
+                                            Declaro haber leído la <a href="https://www.tke-homesolutions.es/politica-privacidad.html" target="_blank">política de privacidad</a> de {{ form.brand_name }}
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col text-center">
+                                        <button class="btn btn-primary btn-lg btn-submit" type="submit">
+                                            {{ form.contact_form_button_title }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="loader" style="display: none; text-align: center;">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% addtoblock 'js' %}
+        <script>
+
+            let input_upholstery = document.getElementById('upholstery');
+            let input_backrest = document.getElementById('backrest');
+            let input_rail = document.getElementById('rail');
+            let wrapp_combination = document.getElementById('wrapp-combination');
+            let upholsteries = document.querySelectorAll('.upholstery');
+            let backrests = document.querySelectorAll('.backrest');
+            let rails = document.querySelectorAll('.rail');
+            let miniature_selected = 0;
+
+            function init_combination_preview(){
+                let main_photo = document.getElementById('main-photo');
+                let miniatures = document.querySelectorAll('.miniature');
+                let move_left = document.getElementById('move-left');
+                let move_right = document.getElementById('move-right');
+
+                miniatures.forEach(function (miniature){
+                    miniature.addEventListener('click', function (event){
+                        main_photo.src = event.target.getAttribute('src');
+                        miniature_selected = parseInt(event.target.getAttribute('data-id'));
+                    })
+                })
+
+                move_left.addEventListener('click', function (event){
+                    if (miniature_selected === 0 || miniature_selected > 6 || miniature_selected < 0){
+                        miniature_selected = 6
+                    } else {
+                        miniature_selected -= 1
+                    }
+                    miniatures[miniature_selected].click();
+                })
+
+                move_right.addEventListener('click', function (event){
+                    if (miniature_selected === 6 || miniature_selected > 6 || miniature_selected < 0){
+                        miniature_selected = 0
+                    } else {
+                        miniature_selected += 1
+                    }
+                    miniatures[miniature_selected].click();
+
+                })
+
+                miniatures[miniature_selected].click();
+            }
+
+
+
+            function clean_actives(object){
+                object.closest('.configurator-option').querySelectorAll('.configurator-element').forEach(function (aux){
+                    aux.classList.remove('active');
+                })
+            }
+
+            function update_combination(){
+                let data = {
+                    upholstery: input_upholstery.value,
+                    backrest: input_backrest.value,
+                    rail: input_rail.value,
+                }
+
+                $.ajax({
+                    url: "{% url 'get_combination' %}",
+                    type: 'GET',
+                    data: data,
+                    success: function(response) {
+                        wrapp_combination.innerHTML = response
+                        init_combination_preview()
+                    }
+                });
+            }
+
+            init_combination_preview();
+
+            upholsteries.forEach(function (object){
+                object.addEventListener('click', function (event){
+                    clean_actives(event.target)
+                    event.target.parentNode.classList.add('active');
+                    input_upholstery.value = event.target.parentNode.dataset.id;
+                    update_combination();
+                })
+            })
+
+            backrests.forEach(function (object){
+                object.addEventListener('click', function (event){
+                    clean_actives(event.target)
+                    event.target.parentNode.classList.add('active');
+                    input_backrest.value = event.target.parentNode.dataset.id;
+                    update_combination();
+                })
+            })
+
+            rails.forEach(function (object){
+                object.addEventListener('click', function (event){
+                    clean_actives(event.target)
+                    event.target.parentNode.classList.add('active');
+                    input_rail.value = event.target.parentNode.dataset.id;
+                    update_combination();
+                })
+            })
+        </script>
+
+    {% endaddtoblock %}
+
+
+{% endblock %}

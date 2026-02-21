@@ -1,0 +1,23 @@
+<input type="hidden" id="combination" name="combination" value="{{ combination.id }}"/>
+<div id="wrapp-main-photo">
+    <i id="move-left" class="fas fa-angle-left" style="cursor: pointer;"></i>
+    <div>
+        <img src="{{ combination.image1.url }}" alt="{{ combination.name }}" id="main-photo">
+        <p>{{ combination.name }}</p>
+    </div>
+    <i id="move-right" class="fas fa-angle-right" style="cursor: pointer;"></i>
+
+</div>
+<div id="wrapp-miniatures">
+    <img src="{{ combination.image1.url }}" data-id="0" alt="Frente" class="miniature">
+    {% if combination.image6 %}
+        <img src="{{ combination.image6.url }}" data-id="1" alt="Giro derecha" class="miniature">
+    {% endif %}
+    <img src="{{ combination.image2.url }}" data-id="2" alt="Lateral" class="miniature">
+    <img src="{{ combination.image4.url }}" data-id="3" alt="Atrás" class="miniature">
+    <img src="{{ combination.image3.url }}" data-id="4" alt="Lateral" class="miniature">
+    {% if combination.image7 %}
+        <img src="{{ combination.image7.url }}" data-id="5" alt="Giro izquierda" class="miniature">
+    {% endif %}
+    <img src="{{ combination.image5.url }}" data-id="6" alt="Raíl" class="miniature">
+</div>

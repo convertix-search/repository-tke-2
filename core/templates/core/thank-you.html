@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% load static sekizai_tags %}
+
+{% block content %}
+
+    <div id="lead-form" style="height: 100%;">
+
+        <div class="body d-flex align-items-center" style="height: 100%;">
+            <div class="container">
+
+                {% if form.thank_you_title or form.thank_you_text or form.thank_you_image %}
+                    {% include 'core/thank-you-content.html' with form=form %}
+                {% else %}
+                    <div class="d-flex align-items-center justify-content-center mb-5">
+                        <img src="{% static 'core/images/confirm-styleB.png' %}" class="mr-5" width="100" alt="confirmation Thyssenkrupp lead form">
+                        <div>
+                            <h3 class="mb-3" style="font-size: 20px;">¡Su solicitud ha sido enviada con éxito!</h3>
+                            <p class="mb-0" style="font-size: 18px;">Te contactaremos lo antes posible.</p>
+                        </div>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+
+    {% if form.external_thank_you_page %}
+        {% addtoblock 'js' %}
+            <script>
+                window.top.location.href = "{{ form.external_thank_you_page }}";
+            </script>
+        {% endaddtoblock %}
+    {% endif %}
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'core/emails/base.html' %}
+
+{% block title %}Nuevo Lead{% endblock %}
+
+{% block content %}
+    <p>Se ha registrado un nuevo Lead, a continuación mostramos su información:</p>
+
+    <br>
+
+    <p style="font-weight: 600;">Información de contacto</p>
+
+    <table style="text-align: left; border: 1px solid #808080;">
+        <thead>
+        <tr>
+            <th style="border: 1px solid #808080; padding: 5px;">Campo</th>
+            <th style="border: 1px solid #808080; padding: 5px;">Respuesta</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Nombre</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{{ lead.first_name }}</td>
+        </tr>
+
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Apellidos</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{{ lead.last_name }}</td>
+        </tr>
+
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Email</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{{ lead.email }}</td>
+        </tr>
+
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Teléfono</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{{ lead.phone }}</td>
+        </tr>
+
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Fecha</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{{ form.created }}</td>
+        </tr>
+
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Dirección IP</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{{ form.ip_address }}</td>
+        </tr>
+
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Aceptación política privacidad</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{% if form.accept_privacy_policy %}Si{% else %}No{% endif %}</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <br>
+
+    <p style="font-weight: 600;">
+        Configuración de la silla salvaescaleras
+    </p>
+
+    <table style="text-align: left;">
+        <thead>
+        <tr>
+            <th style="border: 1px solid #808080; padding: 5px;">Parte de la silla</th>
+            <th style="border: 1px solid #808080; padding: 5px;">Elección</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Tapicería</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{{ form.combination.upholstery.name }}</td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Respaldo</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{{ form.combination.backrest.name }}</td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid #808080; padding: 5px;">Raíl</td>
+            <td style="border: 1px solid #808080; padding: 5px;">{{ form.combination.rail.name }}</td>
+        </tr>
+        </tbody>
+    </table>
+{% endblock %}
