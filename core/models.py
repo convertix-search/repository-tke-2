@@ -64,8 +64,8 @@ class FormAnswered(models.Model):
     ip_address = models.GenericIPAddressField()
 
     class Meta:
-        verbose_name = 'Formulario contestado'
-        verbose_name_plural = 'Formularios contestados'
+        verbose_name = 'Formulario con risposta'
+        verbose_name_plural = 'Formularios con risposta'
         ordering = ['created']
 
     def __str__(self):
@@ -97,8 +97,8 @@ class FormContactPerson(models.Model):
     email = models.EmailField(max_length=64, unique=True)
 
     class Meta:
-        verbose_name = 'Persona de contacto contact person'
-        verbose_name_plural = 'Personas de contacto'
+        verbose_name = 'Persona di contatto del formulario'
+        verbose_name_plural = 'Persone di contatto del formulario'
         ordering = ['email']
 
     def __str__(self):
@@ -110,8 +110,8 @@ class UpholsteryType(models.Model):
     order = models.IntegerField(default=0)
 
     class Meta:
-        verbose_name = u'Tipo de tapicería'
-        verbose_name_plural = 'Tipos de tapicería'
+        verbose_name = u'Tipo di rivestimento'
+        verbose_name_plural = 'Tipi di rivestimento'
         ordering = ['order']
 
     def __str__(self):
@@ -120,14 +120,14 @@ class UpholsteryType(models.Model):
 
 class Upholstery(models.Model):
     name = models.CharField(max_length=64)
-    image = models.ImageField('Imagen de muestra', null=True, blank=True, upload_to='upholstery/')
+    image = models.ImageField(null=True, blank=True, upload_to='upholstery/')
     type = models.ForeignKey(UpholsteryType, on_delete=models.CASCADE)
     order = models.IntegerField(default=0)
     active = models.BooleanField(default=True)
 
     class Meta:
-        verbose_name = u'Tapicería'
-        verbose_name_plural = 'Tapicerías'
+        verbose_name = u'Rivestimento'
+        verbose_name_plural = 'Rivestimento'
         ordering = ['order']
 
     def __str__(self):
@@ -136,13 +136,13 @@ class Upholstery(models.Model):
 
 class Backrest(models.Model):
     name = models.CharField(max_length=64)
-    image = models.ImageField('Imagen de muestra', null=True, blank=True, upload_to='backrest/')
+    image = models.ImageField(null=True, blank=True, upload_to='backrest/')
     order = models.IntegerField(default=0)
     active = models.BooleanField(default=True)
 
     class Meta:
-        verbose_name = u'Respaldo'
-        verbose_name_plural = 'Respaldos'
+        verbose_name = u'Schiena'
+        verbose_name_plural = 'Schiena'
         ordering = ['order']
 
     def __str__(self):
@@ -151,13 +151,13 @@ class Backrest(models.Model):
 
 class Rail(models.Model):
     name = models.CharField(max_length=64)
-    image = models.ImageField('Imagen de muestra', null=True, blank=True, upload_to='rail/')
+    image = models.ImageField(null=True, blank=True, upload_to='rail/')
     order = models.IntegerField(default=0)
     active = models.BooleanField(default=True)
 
     class Meta:
-        verbose_name = u'Raíl'
-        verbose_name_plural = u'Raíles'
+        verbose_name = u'Binario'
+        verbose_name_plural = u'Binario'
         ordering = ['order']
 
     def __str__(self):
@@ -169,20 +169,20 @@ class Combination(models.Model):
     upholstery = models.ForeignKey(Upholstery, on_delete=models.CASCADE)
     backrest = models.ForeignKey(Backrest, on_delete=models.CASCADE)
     rail = models.ForeignKey(Rail, on_delete=models.CASCADE)
-    image1 = models.ImageField(u'Frente', null=True, blank=True, upload_to='combination/')
-    image2 = models.ImageField(u'Derecha', null=True, blank=True, upload_to='combination/')
-    image3 = models.ImageField(u'Izquierda', null=True, blank=True, upload_to='combination/')
-    image4 = models.ImageField(u'Atrás', null=True, blank=True, upload_to='combination/')
-    image5 = models.ImageField(u'Raíl', null=True, blank=True, upload_to='combination/')
-    image6 = models.ImageField(u'Giro decha', null=True, blank=True, upload_to='combination/')
-    image7 = models.ImageField(u'Giro izquierda', null=True, blank=True, upload_to='combination/')
+    image1 = models.ImageField(u'Front', null=True, blank=True, upload_to='combination/')
+    image2 = models.ImageField(u'Right', null=True, blank=True, upload_to='combination/')
+    image3 = models.ImageField(u'Left', null=True, blank=True, upload_to='combination/')
+    image4 = models.ImageField(u'Back', null=True, blank=True, upload_to='combination/')
+    image5 = models.ImageField(u'Rail', null=True, blank=True, upload_to='combination/')
+    image6 = models.ImageField(u'Turn right', null=True, blank=True, upload_to='combination/')
+    image7 = models.ImageField(u'Turn left', null=True, blank=True, upload_to='combination/')
     order = models.IntegerField(default=0)
     active = models.BooleanField(default=True)
     default = models.BooleanField(default=False)
 
     class Meta:
-        verbose_name = 'Combinación'
-        verbose_name_plural = 'Combinaciones'
+        verbose_name = 'Combinazione'
+        verbose_name_plural = 'Combinazioni'
         ordering = ['order']
         unique_together = ('upholstery', 'backrest', 'rail')
 

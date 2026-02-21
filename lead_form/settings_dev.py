@@ -110,7 +110,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/3.1/topics/i18n/
 
-LANGUAGE_CODE = 'es'
+LANGUAGE_CODE = 'it'
 
 TIME_ZONE = 'UTC'
 
@@ -138,11 +138,11 @@ CONSTANCE_CONFIG = {
     ),
 }
 
-
 # EMAIL_HOST = 'smtp.mailtrap.io'
 # EMAIL_HOST_USER = 'c9de7f7def7bd7'
 # EMAIL_HOST_PASSWORD = 'e18a8d218b147c'
 # EMAIL_PORT = '2525'
+
 
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 CORS_ALLOW_ALL_ORIGINS = True

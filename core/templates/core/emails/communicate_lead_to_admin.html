@@ -1,30 +1,30 @@
 {% extends 'core/emails/base.html' %}
 
-{% block title %}Nuevo Lead{% endblock %}
+{% block title %}Nuovo vantaggio{% endblock %}
 
 {% block content %}
-    <p>Se ha registrado un nuevo Lead, a continuación mostramos su información:</p>
+    <p>Un nuovo Lead è stato registrato, di seguito mostriamo le sue informazioni:</p>
 
     <br>
 
-    <p style="font-weight: 600;">Información de contacto</p>
+    <p style="font-weight: 600;">Informazioni sui contatti</p>
 
     <table style="text-align: left; border: 1px solid #808080;">
         <thead>
         <tr>
-            <th style="border: 1px solid #808080; padding: 5px;">Campo</th>
-            <th style="border: 1px solid #808080; padding: 5px;">Respuesta</th>
+            <th style="border: 1px solid #808080; padding: 5px;">Field</th>
+            <th style="border: 1px solid #808080; padding: 5px;">Risposta</th>
         </tr>
         </thead>
 
         <tbody>
         <tr>
-            <td style="border: 1px solid #808080; padding: 5px;">Nombre</td>
+            <td style="border: 1px solid #808080; padding: 5px;">Nome</td>
             <td style="border: 1px solid #808080; padding: 5px;">{{ lead.first_name }}</td>
         </tr>
 
         <tr>
-            <td style="border: 1px solid #808080; padding: 5px;">Apellidos</td>
+            <td style="border: 1px solid #808080; padding: 5px;">Cognome</td>
             <td style="border: 1px solid #808080; padding: 5px;">{{ lead.last_name }}</td>
         </tr>
 
@@ -34,22 +34,22 @@
         </tr>
 
         <tr>
-            <td style="border: 1px solid #808080; padding: 5px;">Teléfono</td>
+            <td style="border: 1px solid #808080; padding: 5px;">Numero di telefono</td>
             <td style="border: 1px solid #808080; padding: 5px;">{{ lead.phone }}</td>
         </tr>
 
         <tr>
-            <td style="border: 1px solid #808080; padding: 5px;">Fecha</td>
+            <td style="border: 1px solid #808080; padding: 5px;">Data</td>
             <td style="border: 1px solid #808080; padding: 5px;">{{ form.created }}</td>
         </tr>
 
         <tr>
-            <td style="border: 1px solid #808080; padding: 5px;">Dirección IP</td>
+            <td style="border: 1px solid #808080; padding: 5px;">Indirizzo IP</td>
             <td style="border: 1px solid #808080; padding: 5px;">{{ form.ip_address }}</td>
         </tr>
 
         <tr>
-            <td style="border: 1px solid #808080; padding: 5px;">Aceptación política privacidad</td>
+            <td style="border: 1px solid #808080; padding: 5px;">Accettazione della politica sulla privacy</td>
             <td style="border: 1px solid #808080; padding: 5px;">{% if form.accept_privacy_policy %}Si{% else %}No{% endif %}</td>
         </tr>
         </tbody>
@@ -59,28 +59,28 @@
     <br>
 
     <p style="font-weight: 600;">
-        Configuración de la silla salvaescaleras
+        Configurazione montascale
     </p>
 
     <table style="text-align: left;">
         <thead>
         <tr>
-            <th style="border: 1px solid #808080; padding: 5px;">Parte de la silla</th>
-            <th style="border: 1px solid #808080; padding: 5px;">Elección</th>
+            <th style="border: 1px solid #808080; padding: 5px;">Parte della sedia</th>
+            <th style="border: 1px solid #808080; padding: 5px;">Scelta</th>
         </tr>
         </thead>
         <tbody>
 
         <tr>
-            <td style="border: 1px solid #808080; padding: 5px;">Tapicería</td>
+            <td style="border: 1px solid #808080; padding: 5px;">Rivestimento</td>
             <td style="border: 1px solid #808080; padding: 5px;">{{ form.combination.upholstery.name }}</td>
         </tr>
         <tr>
-            <td style="border: 1px solid #808080; padding: 5px;">Respaldo</td>
+            <td style="border: 1px solid #808080; padding: 5px;">Schienale</td>
             <td style="border: 1px solid #808080; padding: 5px;">{{ form.combination.backrest.name }}</td>
         </tr>
         <tr>
-            <td style="border: 1px solid #808080; padding: 5px;">Raíl</td>
+            <td style="border: 1px solid #808080; padding: 5px;">Binario</td>
             <td style="border: 1px solid #808080; padding: 5px;">{{ form.combination.rail.name }}</td>
         </tr>
         </tbody>
