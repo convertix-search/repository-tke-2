@@ -4,6 +4,7 @@ from django.views.decorators.clickjacking import xframe_options_exempt
 from core.forms import LeadForm
 from core.models import Form, FormAnswered, Upholstery, Backrest, Rail, UpholsteryType, Combination
 
+
 @csrf_exempt
 @xframe_options_exempt
 def index(request):
@@ -42,6 +43,7 @@ def index(request):
         'combination': Combination.objects.filter(default=True).first()
     })
     return render(request, 'core/configurator.html', context)
+
 
 @csrf_exempt
 @xframe_options_exempt
