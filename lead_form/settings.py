@@ -31,8 +31,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'storage/media')
 EMAIL_HOST = 'in-v3.mailjet.com'
 EMAIL_PORT = 587
 EMAIL_USE_SSL = False
-EMAIL_HOST_USER = 'e18209e75c64ac13a7c3a70abbc37b80'
-EMAIL_HOST_PASSWORD = '5c05557b967245036c1d4edf7bd87610'
+EMAIL_HOST_USER = '85e74a4b9240f9de8cab85883cafa3b1'
+EMAIL_HOST_PASSWORD = '99df80764c63a7162506315ad6ad3e92'
 
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
